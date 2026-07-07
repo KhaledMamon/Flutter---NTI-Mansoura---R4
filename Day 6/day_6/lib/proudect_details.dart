@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ProudectDetails extends StatelessWidget {
-  const ProudectDetails({super.key});
-
+  const ProudectDetails({super.key, required this.products});
+  final Map products;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,7 +17,10 @@ class ProudectDetails extends StatelessWidget {
                   height: 350,
                   width: double.infinity,
                   color: Colors.black,
-                  child: Image.asset('images/prodect.jpg'),
+                  child: Image.network(
+                    products['images'][0],
+                    fit: BoxFit.cover,
+                  ),
                 ),
                 SafeArea(
                   child: Padding(
@@ -79,14 +82,14 @@ class ProudectDetails extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Dolce & Gabbana',
+                  Text(
+                    '${products['brand'] ?? 'no brand'}',
                     style: TextStyle(color: Colors.grey, fontSize: 13),
                   ),
                   const SizedBox(height: 4),
 
-                  const Text(
-                    'Dolce Shine Eau de',
+                  Text(
+                    '${products['title'] ?? 'no title'}',
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
@@ -107,16 +110,16 @@ class ProudectDetails extends StatelessWidget {
                       ),
                       const Icon(Icons.star, color: Colors.grey, size: 18),
                       const SizedBox(width: 8),
-                      const Text(
-                        '4.0',
+                      Text(
+                        '${products['rating'] ?? '4.0'}',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
                         ),
                       ),
                       const SizedBox(width: 4),
-                      const Text(
-                        '(3 reviews)',
+                      Text(
+                        '(${products['reviewCount'] ?? 3} reviews)',
                         style: TextStyle(color: Colors.grey, fontSize: 14),
                       ),
                     ],
@@ -125,9 +128,10 @@ class ProudectDetails extends StatelessWidget {
 
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
-                    children: const [
+                    children: [
                       Text(
-                        '\$69.56',
+                        '\$${products['price'] ?? '00.00'}',
+
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.bold,
@@ -136,7 +140,7 @@ class ProudectDetails extends StatelessWidget {
                       ),
                       SizedBox(width: 8),
                       Text(
-                        '\$69.99',
+                        '${(products['price'] - (1 - products['discountPercentage']) / 100).toStringAsFixed(2)}',
                         style: TextStyle(
                           fontSize: 14,
                           color: Colors.grey,
@@ -145,7 +149,7 @@ class ProudectDetails extends StatelessWidget {
                       ),
                       SizedBox(width: 8),
                       Text(
-                        'Save \$0.43',
+                        'Save \$${products['discountAmount'] ?? '0.43'}',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -156,7 +160,7 @@ class ProudectDetails extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
 
-                  const Text(
+                  Text(
                     'Description',
                     style: TextStyle(
                       fontSize: 16,
@@ -165,8 +169,8 @@ class ProudectDetails extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It\'s a joyful and youthful scent.',
+                  Text(
+                    '${products['description'] ?? 'No description available.'}',
                     style: TextStyle(
                       fontSize: 14,
                       color: Color(0xFF64748B),
